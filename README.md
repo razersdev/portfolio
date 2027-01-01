@@ -91,7 +91,7 @@ and visit `http://localhost:8000`.
 - [x] Initial HTML structure and main portfolio sections
 - [x] Skills and project showcase
 - [x] GSAP animations, scroll effects, and smooth scrolling
-- [ ] Improve responsive design for mobile devices
+- [x] Improve responsive design for mobile devices
 - [ ] Finalize interactive buttons and navigation
 - [ ] Review animations and overall user experience
 - [ ] Add project screenshots and repository links
