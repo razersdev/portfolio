@@ -23,14 +23,14 @@ A static personal portfolio website showcasing my profile, skills, and projects 
 
 ## Overview
 
-Razers Portfolio is a personal site built to introduce myself, document my learning progress in frontend development, and present the projects I have worked on. The focus is on a clean layout, smooth interactions, and straightforward, maintainable code.
+Razers Portfolio is a personal site built to introduce myself, document my learning progress, and present the projects I have worked on — from web applications and backend systems to an AI desktop assistant. The focus is on a clean layout, smooth interactions, and straightforward, maintainable code.
 
 ## Features
 
 - **Hero** — introduction with a typing effect and page loader.
 - **About** — background, approach, and personal details.
-- **Skills** — skill overview with animated progress bars.
-- **Projects** — timeline-style project showcase.
+- **Skills** — skills grouped by languages, frontend, backend, and tools.
+- **Projects** — card grid showcasing selected projects with tech tags and repository links.
 - **Contact** — email and social links.
 - **Motion** — GSAP scroll-triggered reveals, parallax, and Lenis smooth scrolling.
 
@@ -46,11 +46,12 @@ All libraries are loaded via CDN — no build tools or package installation are 
 
 ## Projects
 
-| Project | Description | Tech |
-| --- | --- | --- |
-| Kalkulator | Simple web calculator | HTML, CSS, JavaScript |
-| Web Keuangan | Responsive personal finance page | HTML, CSS, Responsive Design |
-| Portfolio | This portfolio site with smooth animations | HTML, CSS, JavaScript, GSAP |
+| Project | Description | Tech | Repository |
+| --- | --- | --- | --- |
+| Razers AI | Personal AI assistant desktop app with conversation context, persistent memory, and streaming responses | React, Vite, Electron, FastAPI, SQLite, OpenAI | [API-AI](https://github.com/razersdev/API-AI) |
+| ApartRent | Apartment rental management system with role-based access, billing, Midtrans payments, and PDF reports | PHP 8, PDO, MySQL, Midtrans, DOMPDF | [Apartrent](https://github.com/razersdev/Apartrent) |
+| SentiNel | Security intelligence platform for Linux servers (foundation phase) | Linux, Security, Log Analysis | [SentiNel](https://github.com/razersdev/SentiNel) |
+| OneMoney | Personal project — details coming soon | — | — |
 
 ## Project Structure
 
@@ -105,7 +106,8 @@ Every push to `main` is automatically deployed to GitHub Pages via `.github/work
 - [x] Improve responsive design for mobile devices
 - [ ] Finalize interactive buttons and navigation
 - [ ] Review animations and overall user experience
-- [ ] Add project screenshots and repository links
+- [x] Add project repository links
+- [ ] Add project screenshots
 - [x] Test and deploy the website
 
 ## Author
