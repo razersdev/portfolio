@@ -323,66 +323,119 @@ section {
 }
 
 /* ===== Skills ===== */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 900px;
+.skills-container {
+  max-width: 600px;
   margin: auto;
 }
 
-.skill-group {
-  background: white;
-  padding: 24px;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+.skill {
+  margin-bottom: 20px;
 }
 
-.skill-group h3 {
-  font-size: 16px;
-  margin-bottom: 14px;
-  padding-left: 10px;
-  border-left: 3px solid black;
-}
-
-.skill-group ul {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-group li {
-  font-size: 12px;
+.skill p {
+  margin-bottom: 8px;
   font-weight: 500;
-  background: #f2f2f2;
-  color: #333;
-  padding: 5px 12px;
-  border-radius: 6px;
 }
 
-/* ===== Projects grid ===== */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+.bar {
+  width: 100%;
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: black;
+  border-radius: 10px;
+}
+
+/* ===== Projects timeline ===== */
+.timeline {
+  position: relative;
   margin-top: 60px;
+  padding: 100px 0;
 }
 
-.project-card {
+.timeline::before,
+.timeline-line {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.timeline::before {
+  background: #ddd;
+}
+
+.timeline-line {
+  width: 4px;
+  background: rgb(10, 10, 10);
+  transform-origin: top;
+  z-index: 10;
+}
+
+.timeline-item {
+  width: 50%;
+  position: relative;
+  padding: 20px 0;
+}
+
+.timeline-item.left {
+  left: 0;
+  padding-right: 80px;
+  text-align: right;
+}
+
+.timeline-item.right {
+  left: 50%;
+  padding-left: 40px;
+}
+
+.content {
   background: white;
-  padding: 28px;
+  padding: 20px;
   border-radius: 15px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: inline-block;
+  max-width: 340px;
+  text-align: left;
+  position: relative;
+  z-index: 20;
+  transition: transform 0.3s ease;
 }
 
-.project-card:hover {
+.content:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-item.left .content {
+  margin-right: 40px;
+}
+
+.timeline-item.right .content {
+  margin-left: 40px;
+}
+
+.content > p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.content > .project-note {
+  color: #666;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 6px;
 }
 
 .project-head {
@@ -407,42 +460,49 @@ section {
   white-space: nowrap;
 }
 
-.project-card > p {
-  color: #555;
-  line-height: 1.7;
-  font-size: 14px;
-  flex: 1;
+.project-detail {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.3s ease,
+              transform 0.3s ease;
+  transition-delay: 0.05s;
 }
 
-.project-card > .project-note {
-  color: #666;
-  font-size: 12px;
-  font-style: italic;
-  flex: none;
-  margin-top: -6px;
+.content:hover .project-detail,
+.content:focus-within .project-detail {
+  max-height: 320px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-detail > p {
+  margin-top: 10px;
+  font-size: 13px;
 }
 
 .project-tags {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .project-tags li {
   font-size: 11px;
-  font-weight: 500;
   background: #f2f2f2;
-  color: #333;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 6px;
 }
 
 .project-link {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-top: 12px;
   font-size: 13px;
   font-weight: 500;
   color: black;
@@ -490,8 +550,19 @@ section {
 }
 
 /* ===== Animation initial states (GSAP animates these in) ===== */
-.project-reveal,
-.skill-reveal,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+}
+
+.reveal-left {
+  transform: translateX(-80px);
+}
+
+.reveal-right {
+  transform: translateX(80px);
+}
+
 .about-title,
 .about-item {
   opacity: 0;
@@ -507,8 +578,8 @@ section {
   display: none;
 }
 
-.no-gsap .project-reveal,
-.no-gsap .skill-reveal,
+.no-gsap .reveal-left,
+.no-gsap .reveal-right,
 .no-gsap .about-title,
 .no-gsap .about-item {
   opacity: 1;
@@ -563,9 +634,35 @@ section {
     gap: 24px;
   }
 
-  .project-grid,
-  .skills-grid {
-    grid-template-columns: 1fr;
+  /* Single-column timeline on smaller screens */
+  .timeline::before,
+  .timeline-line {
+    left: 20px;
+  }
+
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right {
+    width: 100%;
+    left: 0;
+    padding: 15px 0 15px 55px;
+    text-align: left;
+  }
+
+  .timeline-item.left .content,
+  .timeline-item.right .content {
+    margin: 0;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  /* Keep project links and tech tags reachable without hover on touch devices */
+  .project-detail {
+    max-height: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -618,13 +715,8 @@ section {
     gap: 14px;
   }
 
-  .project-grid {
-    gap: 18px;
-    margin-top: 40px;
-  }
-
-  .project-card {
-    padding: 22px;
+  .timeline {
+    padding: 40px 0;
   }
 
   .contact-title {

@@ -130,43 +130,22 @@
       <p class="subtitle">MY SKILLS</p>
       <h2 class="title">Skills</h2>
 
-      <div class="skills-grid">
-        <div class="skill-group skill-reveal">
-          <h3>Languages</h3>
-          <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>PHP</li>
-            <li>Python</li>
-          </ul>
+      <div class="skills-container">
+        <div class="skill">
+          <p>HTML</p>
+          <div class="bar"><span data-width="60%"></span></div>
         </div>
-        <div class="skill-group skill-reveal">
-          <h3>Frontend</h3>
-          <ul>
-            <li>React</li>
-            <li>Vite</li>
-            <li>GSAP</li>
-            <li>Responsive Design</li>
-          </ul>
+        <div class="skill">
+          <p>CSS</p>
+          <div class="bar"><span data-width="55%"></span></div>
         </div>
-        <div class="skill-group skill-reveal">
-          <h3>Backend &amp; Data</h3>
-          <ul>
-            <li>PHP 8 / PDO</li>
-            <li>FastAPI</li>
-            <li>MySQL</li>
-            <li>SQLite</li>
-          </ul>
+        <div class="skill">
+          <p>Python</p>
+          <div class="bar"><span data-width="65%"></span></div>
         </div>
-        <div class="skill-group skill-reveal">
-          <h3>Tools &amp; Platforms</h3>
-          <ul>
-            <li>Git &amp; GitHub</li>
-            <li>Electron</li>
-            <li>Docker</li>
-            <li>Linux</li>
-          </ul>
+        <div class="skill">
+          <p>JavaScript</p>
+          <div class="bar"><span data-width="45%"></span></div>
         </div>
       </div>
     </section>
@@ -176,68 +155,87 @@
       <p class="subtitle">MY WORK</p>
       <h2 class="title">Projects</h2>
 
-      <div class="project-grid">
-        <article class="project-card project-reveal">
-          <div class="project-head">
-            <h3>Razers AI</h3>
-            <span class="project-status">In Development</span>
-          </div>
-          <p>Personal AI assistant desktop app with conversation context, persistent memory, and streaming responses.</p>
-          <ul class="project-tags" aria-label="Technologies">
-            <li>React</li>
-            <li>Vite</li>
-            <li>Electron</li>
-            <li>FastAPI</li>
-            <li>SQLite</li>
-            <li>OpenAI</li>
-          </ul>
-          <a class="project-link" href="https://github.com/razersdev/API-AI" target="_blank" rel="noopener noreferrer">
-            View Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </article>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
 
-        <article class="project-card project-reveal">
-          <div class="project-head">
-            <h3>ApartRent</h3>
-            <span class="project-status">Completed</span>
+        <div class="timeline-item left reveal-left">
+          <div class="content">
+            <div class="project-head">
+              <h3>Razers AI</h3>
+              <span class="project-status">In Development</span>
+            </div>
+            <p>Personal AI assistant desktop app with conversation context, persistent memory, and streaming responses.</p>
+            <div class="project-detail">
+              <p><strong>Tech:</strong></p>
+              <ul class="project-tags">
+                <li>React</li>
+                <li>Vite</li>
+                <li>Electron</li>
+                <li>FastAPI</li>
+                <li>SQLite</li>
+                <li>OpenAI</li>
+              </ul>
+              <a class="project-link" href="https://github.com/razersdev/API-AI" target="_blank" rel="noopener noreferrer">
+                View Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
-          <p>Apartment rental management system with role-based access, billing, Midtrans payments, and PDF reports.</p>
-          <ul class="project-tags" aria-label="Technologies">
-            <li>PHP 8</li>
-            <li>PDO</li>
-            <li>MySQL</li>
-            <li>Midtrans</li>
-            <li>DOMPDF</li>
-          </ul>
-          <a class="project-link" href="https://github.com/razersdev/Apartrent" target="_blank" rel="noopener noreferrer">
-            View Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </article>
+        </div>
 
-        <article class="project-card project-reveal">
-          <div class="project-head">
-            <h3>SentiNel</h3>
-            <span class="project-status">Foundation</span>
+        <div class="timeline-item right reveal-right">
+          <div class="content">
+            <div class="project-head">
+              <h3>ApartRent</h3>
+              <span class="project-status">Completed</span>
+            </div>
+            <p>Apartment rental management system with role-based access, billing, Midtrans payments, and PDF reports.</p>
+            <div class="project-detail">
+              <p><strong>Tech:</strong></p>
+              <ul class="project-tags">
+                <li>PHP 8</li>
+                <li>PDO</li>
+                <li>MySQL</li>
+                <li>Midtrans</li>
+                <li>DOMPDF</li>
+              </ul>
+              <a class="project-link" href="https://github.com/razersdev/Apartrent" target="_blank" rel="noopener noreferrer">
+                View Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
-          <p>Security intelligence platform for monitoring Linux servers, collecting auth events, and detecting suspicious activity.</p>
-          <ul class="project-tags" aria-label="Technologies">
-            <li>Linux</li>
-            <li>Security</li>
-            <li>Log Analysis</li>
-            <li>Documentation</li>
-          </ul>
-          <a class="project-link" href="https://github.com/razersdev/SentiNel" target="_blank" rel="noopener noreferrer">
-            View Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </article>
+        </div>
 
-        <article class="project-card project-reveal">
-          <div class="project-head">
-            <h3>OneMoney</h3>
+        <div class="timeline-item left reveal-left">
+          <div class="content">
+            <div class="project-head">
+              <h3>SentiNel</h3>
+              <span class="project-status">Foundation</span>
+            </div>
+            <p>Security intelligence platform for monitoring Linux servers, collecting auth events, and detecting suspicious activity.</p>
+            <div class="project-detail">
+              <p><strong>Tech:</strong></p>
+              <ul class="project-tags">
+                <li>Linux</li>
+                <li>Security</li>
+                <li>Log Analysis</li>
+                <li>Documentation</li>
+              </ul>
+              <a class="project-link" href="https://github.com/razersdev/SentiNel" target="_blank" rel="noopener noreferrer">
+                View Repository <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
-          <p>Personal project currently being prepared for showcase.</p>
-          <p class="project-note">Details and repository link coming soon.</p>
-        </article>
+        </div>
+
+        <div class="timeline-item right reveal-right">
+          <div class="content">
+            <div class="project-head">
+              <h3>OneMoney</h3>
+            </div>
+            <p>Personal project currently being prepared for showcase.</p>
+            <p class="project-note">Details and repository link coming soon.</p>
+          </div>
+        </div>
       </div>
     </section>
 
