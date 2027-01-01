@@ -4,8 +4,11 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://razersdev.github.io/portfolio/)
 
 A static personal portfolio website showcasing my profile, skills, and projects as a web development student. Built with vanilla HTML, CSS, and JavaScript, enhanced with GSAP and Lenis animations.
+
+**[View live demo](https://razersdev.github.io/portfolio/)**
 
 ## Table of Contents
 
