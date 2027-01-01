@@ -43,7 +43,7 @@
 
   if (reducedMotion) {
     document.getElementById("typing").textContent = "Frontend Developer";
-    gsap.set(".reveal-left, .reveal-right, .about-title, .about-item", { opacity: 1, x: 0, y: 0 });
+    gsap.set(".project-reveal, .about-title, .about-item", { opacity: 1, x: 0, y: 0 });
     gsap.set(".bar span", { width: (i, el) => el.dataset.width });
     window.addEventListener("load", () => {
       document.body.style.background = "#f8f8f8";
@@ -112,23 +112,21 @@
   }
 
   // ===== Project reveals =====
-  gsap.utils.toArray(".reveal-left, .reveal-right").forEach((el) => {
-    const fromX = el.classList.contains("reveal-left") ? -80 : 80;
-    gsap.fromTo(el,
-      { x: fromX, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
+  gsap.fromTo(".project-reveal",
+    { y: 50, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.9,
+      stagger: 0.15,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".project-grid",
+        start: "top 85%",
+        toggleActions: "play none none reverse"
       }
-    );
-  });
+    }
+  );
 
   // ===== Parallax =====
   gsap.to(".hero-left", {
@@ -145,17 +143,6 @@
     y: -40,
     scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true }
   });
-
-  // ===== Timeline progress line =====
-  gsap.fromTo(".timeline-line",
-    { scaleY: 0 },
-    {
-      scaleY: 1,
-      transformOrigin: "top",
-      ease: "none",
-      scrollTrigger: { trigger: ".timeline", start: "top 80%", end: "bottom 20%", scrub: true }
-    }
-  );
 
   // ===== Section fade on scroll =====
   gsap.utils.toArray("section").forEach((section) => {
