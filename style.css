@@ -11,6 +11,27 @@ body {
   transition: background 0.8s ease;
 }
 
+:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  background: black;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 section {
   padding: 120px 12%;
 }
@@ -84,7 +105,7 @@ section {
 .menu a {
   display: inline-block;
   text-decoration: none;
-  color: #888;
+  color: #666;
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
@@ -116,7 +137,7 @@ section {
   text-align: center;
   font-size: 12px;
   letter-spacing: 3px;
-  color: #888;
+  color: #666;
 }
 
 .title {
@@ -291,7 +312,7 @@ section {
 
 .pd-grid span {
   font-size: 12px;
-  color: #888;
+  color: #666;
   letter-spacing: 1px;
 }
 

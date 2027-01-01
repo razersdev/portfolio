@@ -29,6 +29,10 @@
       const target = document.querySelector(link.getAttribute("href"));
       if (!target) return;
       event.preventDefault();
+      if (link.classList.contains("skip-link")) {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
       if (lenis) {
         lenis.scrollTo(target);
       } else {
@@ -213,6 +217,11 @@
     navLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === `#${id}`;
       link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
 
       if (isActive && indicator && window.innerWidth > 600) {
         const rect = link.getBoundingClientRect();
