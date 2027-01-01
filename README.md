@@ -56,11 +56,15 @@ All libraries are loaded via CDN — no build tools or package installation are 
 
 ```text
 portfolio/
+├── .github/
+│   └── workflows/
+│       └── static.yml
 ├── index.html
 ├── style.css
 ├── script.js
 ├── README.md
 └── img/
+    ├── favicon.svg
     └── profile.jpg.jpeg
 ```
 
@@ -89,6 +93,10 @@ python -m http.server 8000
 
 and visit `http://localhost:8000`.
 
+### Deployment
+
+Every push to `main` is automatically deployed to GitHub Pages via `.github/workflows/static.yml`.
+
 ## Roadmap
 
 - [x] Initial HTML structure and main portfolio sections
@@ -98,7 +106,7 @@ and visit `http://localhost:8000`.
 - [ ] Finalize interactive buttons and navigation
 - [ ] Review animations and overall user experience
 - [ ] Add project screenshots and repository links
-- [ ] Test and deploy the website
+- [x] Test and deploy the website
 
 ## Author
 
