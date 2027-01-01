@@ -29,8 +29,8 @@ Razers Portfolio is a personal site built to introduce myself, document my learn
 
 - **Hero** — introduction with a typing effect and page loader.
 - **About** — background, approach, and personal details.
-- **Skills** — skills grouped by languages, frontend, backend, and tools.
-- **Projects** — card grid showcasing selected projects with tech tags and repository links.
+- **Skills** — skill overview with animated progress bars.
+- **Projects** — timeline-style project showcase with a scroll-driven progress line, tech tags, and repository links.
 - **Contact** — email and social links.
 - **Motion** — GSAP scroll-triggered reveals, parallax, and Lenis smooth scrolling.
 
