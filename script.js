@@ -41,6 +41,13 @@
     });
   });
 
+  // ===== Scroll progress bar =====
+  gsap.to(".scroll-progress", {
+    scaleX: 1,
+    ease: "none",
+    scrollTrigger: { start: 0, end: "max", scrub: 0.2 }
+  });
+
   if (reducedMotion) {
     document.getElementById("typing").textContent = "Web Developer";
     gsap.set(".reveal-left, .reveal-right, .about-title, .about-item", { opacity: 1, x: 0, y: 0 });
@@ -73,6 +80,7 @@
     .from("#typing", { y: 50, opacity: 0, duration: 1, onComplete: startTyping }, "-=0.8")
     .from(".hero-left > p", { y: 30, opacity: 0, duration: 1 }, "-=0.8")
     .from(".btn-group", { y: 30, opacity: 0, duration: 1 }, "-=0.7")
+    .from(".now-building", { y: 20, opacity: 0, duration: 0.8 }, "-=0.6")
     .from(".circle", { scale: 0.7, opacity: 0, duration: 1.2, ease: "power3.out" }, "-=1");
 
   // ===== Typing effect =====
